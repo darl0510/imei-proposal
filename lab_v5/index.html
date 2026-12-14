@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth antialiased">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>義美食品安全研究室 ‧ 認證實驗室 (TAF 2065 ‧ TFDA 035) | 國家級科研檢驗中心</title>
+  <meta name="description" content="義美食品安全研究室通過 TAF ISO/IEC 17025 認可（編號：2065）及衛福部 TFDA 認可（編號：035），出具具備 ILAC-MRA 國際互認效力之權威檢驗報告。">
+  
+  <!-- Google Fonts: Noto Serif TC (標題), Inter (內文), JetBrains Mono (數據/代碼) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAFBF8',
+            ink: {
+              DEFAULT: '#0F1E15',
+              muted: '#4B5C52',
+              faint: '#85988D',
+              deep: '#061C11',
+            },
+            mineral: {
+              50: '#F4F7F4',
+              100: '#E7EDE7',
+              200: '#CFDBCF',
+              500: '#3B6B4D',
+              800: '#144026',
+              900: '#07331D',
+              950: '#032011',
+            },
+            accent: {
+              gold: '#B45309',
+              teal: '#0D9488',
+              sky: '#0284C7',
+            }
+          },
+          boxShadow: {
+            'editorial': '0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(7,51,29,0.04)',
+            'plate': '0 10px 30px -5px rgba(7,51,29,0.08), 0 0 0 1px rgba(7,51,29,0.06)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --lab-paper: #FAFBF8;
+      --lab-ink: #0F1E15;
+      --lab-ink-muted: #4B5C52;
+      --lab-mineral-950: #032011;
+      --lab-mineral-900: #07331D;
+      --lab-mineral-200: #CFDBCF;
+      --lab-mineral-100: #E7EDE7;
+      --lab-mineral-50: #F4F7F4;
+      --lab-emerald: #10B981;
+    }
+    ::selection { background: #07331D; color: #FAFBF8; }
+    .hairline-b { border-bottom: 1px solid rgba(7, 51, 29, 0.12); }
+    .hairline-t { border-top: 1px solid rgba(7, 51, 29, 0.12); }
+    .hairline-r { border-right: 1px solid rgba(7, 51, 29, 0.12); }
+    .hairline-l { border-left: 1px solid rgba(7, 51, 29, 0.12); }
+    .paper-grid {
+      background-image: linear-gradient(to right, rgba(7, 51, 29, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(7, 51, 29, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .custom-thin-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(7, 51, 29, 0.25) transparent;
+    }
+    .custom-thin-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-thin-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-thin-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(7, 51, 29, 0.25);
+      border-radius: 9999px;
+    }
+    .custom-thin-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(7, 51, 29, 0.5);
+    }
+
+    /* Section 02: Specimen Matrix & Interactive Directory */
+    .scope-plate {
+      position: relative;
+      transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scope-plate::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 2px;
+      background-color: var(--lab-mineral-900);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scope-plate:hover::before,
+    .scope-plate:focus-within::before {
+      transform: scaleX(1);
+    }
+    .dir-tab-btn {
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .dir-tab-btn[aria-selected="true"] {
+      background-color: var(--lab-mineral-900);
+      color: #FFFFFF;
+      border-color: var(--lab-mineral-900);
+      box-shadow: 0 4px 12px rgba(7, 51, 29, 0.14);
+    }
+    .dir-tab-btn[aria-selected="true"] .dir-tab-num {
+      color: #6EE7B7;
+    }
+    .dir-tab-btn[aria-selected="true"] .dir-tab-en {
+      color: rgba(255, 255, 255, 0.74);
+    }
+    .dir-tab-btn[aria-selected="true"] .dir-tab-count {
+      background-color: rgba(16, 185, 129, 0.22);
+      color: #A7F3D0;
+      border-color: rgba(110, 231, 183, 0.35);
+    }
+    .specimen-item {
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .specimen-item:hover {
+      border-color: rgba(7, 51, 29, 0.35);
+      background-color: var(--lab-mineral-50);
+    }
+    mark.dir-hit {
+      background-color: #FEF08A;
+      color: #032011;
+      padding: 0.05em 0.25em;
+      border-radius: 0.25rem;
+      font-weight: 700;
+    }
+    #directory-search::-webkit-search-cancel-button,
+    #directory-search::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    #services-directory.js-ready [data-dir-panel][hidden] {
+      display: none;
+    }
+    #services a:focus-visible,
+    #services button:focus-visible,
+    #services input:focus-visible {
+      outline: 2px solid var(--lab-mineral-900);
+      outline-offset: 2px;
+    }
+    #nutrition-format-band a:focus-visible {
+      outline: 2px solid #6EE7B7;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scope-plate,
+      .scope-plate::before,
+      .dir-tab-btn,
+      .specimen-item {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-sans selection:bg-mineral-900 selection:text-white">
+
+  <!-- 1. 瑞士期刊頂部 Meta 通欄 (Top Scientific Masthead) -->
+  <aside class="bg-mineral-950 text-white/90 text-[11px] font-mono tracking-wider py-1.5 px-4 sm:px-8 border-b border-mineral-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-bold text-emerald-300">TAF 2065 ‧ TFDA 035</span>
+        <span class="text-white/40">|</span>
+        <span class="text-white/80">ISO/IEC 17025 國際實驗室認可 ‧ 衛福部公告法定檢驗機構</span>
+      </div>
+      <div class="flex items-center gap-4 text-white/70">
+        <span>ILAC-MRA 國際互認報告資格</span>
+        <span class="text-white/30">•</span>
+        <span>出具具備法律效力之權威檢驗報告</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 2. 主導航列 (Clean Editorial Header) -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md hairline-b transition-all duration-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- 品牌與實驗室全銜 -->
+      <a href="#hero" class="flex-shrink-0 flex items-center gap-3 group" title="義美食品安全研究室 ‧ 認證實驗室">
+        <img src="assets/images/lab-logo.svg" alt="義美食品安全研究室" class="h-11 sm:h-12 w-auto">
+      </a>
+
+      <!-- 瑞士期刊式導航 (Numbered Editorial Navigation ✕ 寬敞精緻排列) -->
+      <nav class="hidden xl:flex items-center gap-1.5 2xl:gap-3 text-xs font-medium text-stone-600">
+        <a href="#instruments" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-stone-100/90 hover:text-mineral-950 transition-all flex items-center gap-1.5 group">
+          <span class="font-mono text-[9px] font-bold text-mineral-700 bg-mineral-100/80 group-hover:bg-mineral-900 group-hover:text-white px-1.5 py-0.5 rounded border border-mineral-200 transition-colors">01</span>
+          <span class="font-semibold tracking-wide">儀器機隊</span>
+        </a>
+        <a href="#services" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-stone-100/90 hover:text-mineral-950 transition-all flex items-center gap-1.5 group">
+          <span class="font-mono text-[9px] font-bold text-mineral-700 bg-mineral-100/80 group-hover:bg-mineral-900 group-hover:text-white px-1.5 py-0.5 rounded border border-mineral-200 transition-colors">02</span>
+          <span class="font-semibold tracking-wide">檢驗服務</span>
+        </a>
+        <a href="#about" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-stone-100/90 hover:text-mineral-950 transition-all flex items-center gap-1.5 group">
+          <span class="font-mono text-[9px] font-bold text-mineral-700 bg-mineral-100/80 group-hover:bg-mineral-900 group-hover:text-white px-1.5 py-0.5 rounded border border-mineral-200 transition-colors">03</span>
+          <span class="font-semibold tracking-wide">使命與承諾</span>
+        </a>
+        <a href="#laboratories" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-stone-100/90 hover:text-mineral-950 transition-all flex items-center gap-1.5 group">
+          <span class="font-mono text-[9px] font-bold text-mineral-700 bg-mineral-100/80 group-hover:bg-mineral-900 group-hover:text-white px-1.5 py-0.5 rounded border border-mineral-200 transition-colors">04</span>
+          <span class="font-semibold tracking-wide">雙核心基地</span>
+        </a>
+        <a href="#process" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-stone-100/90 hover:text-mineral-950 transition-all flex items-center gap-1.5 group">
+          <span class="font-mono text-[9px] font-bold text-mineral-700 bg-mineral-100/80 group-hover:bg-mineral-900 group-hover:text-white px-1.5 py-0.5 rounded border border-mineral-200 transition-colors">05</span>
+          <span class="font-semibold tracking-wide">委託流程</span>
+        </a>
+        <a href="#knowledge" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-stone-100/90 hover:text-mineral-950 transition-all flex items-center gap-1.5 group">
+          <span class="font-mono text-[9px] font-bold text-mineral-700 bg-mineral-100/80 group-hover:bg-mineral-900 group-hover:text-white px-1.5 py-0.5 rounded border border-mineral-200 transition-colors">06</span>
+          <span class="font-semibold tracking-wide">食安常識</span>
+        </a>
+        <a href="#contact" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:bg-stone-100/90 hover:text-mineral-950 transition-all flex items-center gap-1.5 group">
+          <span class="font-mono text-[9px] font-bold text-mineral-700 bg-mineral-100/80 group-hover:bg-mineral-900 group-hover:text-white px-1.5 py-0.5 rounded border border-mineral-200 transition-colors">07</span>
+          <span class="font-semibold tracking-wide">聯絡諮詢</span>
+        </a>
+      </nav>
+
+      <!-- 動作按鈕 -->
+      <div class="flex-shrink-0 flex items-center gap-3">
+        <a href="application.pdf" target="_blank" download class="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-mineral-900 text-white hover:bg-mineral-800 transition-all text-xs font-semibold shadow-editorial">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>下載申請表 (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO：封面特稿版型 (Swiss Editorial Cover Story) -->
+  <section id="hero" class="relative py-16 lg:py-24 overflow-hidden hairline-b paper-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- 左側：期刊排版式標題與公信宣言 -->
+        <div class="lg:col-span-7 space-y-8">
+          
+          <!-- 認證狀態戳記 -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mineral-100 text-mineral-900 text-xs font-mono font-semibold border border-mineral-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-mineral-500"></span>
+            <span>TAF ISO/IEC 17025 認可 ‧ 衛福部 TFDA 認可機構</span>
+          </div>
+
+          <!-- 主標題 (高對比 Serif 900) -->
+          <div class="space-y-4">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-black text-mineral-950 tracking-tight leading-[1.15]">
+              守護食品安全第一道防線
+              <span class="block text-2xl sm:text-3xl lg:text-4xl font-sans font-bold text-mineral-800 mt-3 tracking-normal">
+                義美食品安全研究室 ‧ 認證實驗室
+              </span>
+            </h1>
+            <p class="font-mono text-xs sm:text-sm text-mineral-500 tracking-widest uppercase">
+              Independent Food Safety Accredited Laboratory [TAF 2065 ‧ TFDA 035]
+            </p>
+          </div>
+
+          <!-- 核心引言 -->
+          <p class="text-ink-muted text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
+            義美食品長久以來重視食品安全自我管理與監測，於2005年成立食品安全研究室，網羅國內外碩學士分析專才。通過財團法人全國認證基金會(TAF)與行政院衛生署認可，出具具備國際 ILAC/APLAC MRA 相互承認效力之權威檢驗報告。
+          </p>
+
+          <!-- 4 大公信量化指標 (瑞士表格編排) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 bg-white border border-slate-200/90 rounded-xl shadow-editorial divide-x divide-y sm:divide-y-0 divide-slate-100 overflow-hidden font-mono text-center">
+            <div class="p-4">
+              <span class="text-[10px] text-ink-faint block uppercase font-sans">TAF 認可編號</span>
+              <span class="text-2xl font-extrabold text-mineral-950 block mt-1">2065</span>
+              <span class="text-[10px] text-mineral-500 block mt-0.5 font-bold">ISO/IEC 17025</span>
+            </div>
+            <div class="p-4">
+              <span class="text-[10px] text-ink-faint block uppercase font-sans">TFDA 認可編號</span>
+              <span class="text-2xl font-extrabold text-mineral-950 block mt-1">035</span>
+              <span class="text-[10px] text-mineral-500 block mt-0.5 font-bold">衛福部官方認可</span>
+            </div>
+            <div class="p-4">
+              <span class="text-[10px] text-ink-faint block uppercase font-sans">極微量檢出</span>
+              <span class="text-2xl font-extrabold text-mineral-950 block mt-1">ppb/ppt</span>
+              <span class="text-[10px] text-mineral-500 block mt-0.5 font-bold">超微量質譜分析</span>
+            </div>
+            <div class="p-4">
+              <span class="text-[10px] text-ink-faint block uppercase font-sans">國際能力試驗</span>
+              <span class="text-2xl font-extrabold text-mineral-950 block mt-1">100%</span>
+              <span class="text-[10px] text-mineral-500 block mt-0.5 font-bold">FAPAS 滿意標準</span>
+            </div>
+          </div>
+
+          <!-- 快速行動與導覽 -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#services" class="px-6 py-3 rounded-lg bg-mineral-900 text-white hover:bg-mineral-800 transition-colors text-xs font-semibold shadow-editorial">
+              探索 8 大食安檢驗領域 →
+            </a>
+            <a href="#process" class="px-6 py-3 rounded-lg bg-white border border-slate-300 text-ink-muted hover:text-mineral-900 hover:border-mineral-500 transition-colors text-xs font-semibold">
+              委託送檢作業指引
+            </a>
+          </div>
+
+        </div>
+
+        <!-- 右側：科研實拍照片圖板 (Framed Scientific Photographic Plate) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="relative bg-white p-3 rounded-2xl shadow-plate border border-slate-200/80">
+            <div class="overflow-hidden rounded-xl aspect-[4/3] bg-slate-100">
+              <img src="assets/images/hero-lab-banner.webp" alt="義美高階質譜分析實驗室作業環境" class="w-full h-full object-cover filter contrast-105 hover:scale-105 transition-transform duration-700">
+            </div>
+            
+            <div class="p-3.5 space-y-1.5 font-mono">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-mineral-900 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  FIG. 01 ‧ 國家級質譜分析中心
+                </span>
+                <span class="text-ink-faint">南崁實驗室現場實景</span>
+              </div>
+              <p class="text-xs text-ink-muted font-sans leading-relaxed">
+                全天候嚴密溫濕度恆溫控制，配備高階磁場式質譜 (HRGC/HRMS) 與感應偶合電漿質譜儀 (ICP-MS)。
+              </p>
+            </div>
+          </div>
+
+          <!-- 公信承諾卡 (印鑑風格) -->
+          <div class="p-4 rounded-xl bg-mineral-50/80 border border-mineral-200/60 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-lg bg-mineral-900 text-white flex items-center justify-center font-serif text-lg font-black shrink-0">
+              義美
+            </div>
+            <div class="text-xs space-y-0.5">
+              <span class="font-bold text-mineral-950 font-serif block">「做餅是老實人的行業」</span>
+              <span class="text-ink-muted block">二十載自律自檢，守護消費大眾免於看不見的微量污染威脅。</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION 01：國際級科研武庫 ‧ 完整分析儀器機隊 -->
+  <section id="instruments" class="py-20 lg:py-28 hairline-b bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- 標題與引言 -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 hairline-b">
+        <div class="space-y-2">
+          <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest">
+            [SECTION 01] ‧ SCIENTIFIC INSTRUMENTATION FLEET
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-black text-mineral-950 tracking-tight">
+            超微量質譜與核輻射防護級科研設備
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-ink-muted max-w-xl leading-relaxed">
+          投資數億元引進與歐盟、美日頂尖機構同級之分析質譜與層析儀器，涵蓋戴奧辛、核種輻射、超微量農藥殘留與重金屬定量分析，守護全民食品安全無死角。
+        </p>
+      </div>
+
+      <!-- 兩大旗艦設備巨幅展翼 (Dual Flagships) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- 旗艦 1：戴奧辛高解析質譜 -->
+        <div class="bg-paper border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-editorial">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">
+              FLAGSHIP 01 ‧ 戴奧辛超微量分析
+            </span>
+            <span class="text-ink-faint">感度極限：ppt 等級</span>
+          </div>
+          
+          <div class="space-y-2">
+            <h3 class="text-2xl font-serif font-black text-mineral-950">
+              HRGC/HRMS 磁場式高解析質譜系統
+            </h3>
+            <p class="text-xs text-mineral-700 font-mono font-bold">
+              TAF 認可重點項目 (ISO/IEC 17025)
+            </p>
+          </div>
+
+          <div class="overflow-hidden rounded-xl aspect-[16/9] bg-slate-100 border border-slate-200/80">
+            <img src="assets/images/instrument_dioxin_hrgcms_historical.webp" alt="HRGC/HRMS 磁場式高解析雙聚焦質譜儀" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            全台少數民間企業斥資數千萬元建置之頂規磁場式高解析雙聚焦質譜儀。專門針對食品、戴奧辛、多氯聯苯、多溴二苯醚等世紀之毒提供精準定性定量分析。
+          </p>
+        </div>
+
+        <!-- 旗艦 2：核輻射高純鍺偵檢儀 -->
+        <div class="bg-paper border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-editorial">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold">
+              FLAGSHIP 02 ‧ 核輻射放射性核種
+            </span>
+            <span class="text-ink-faint">液態氮低溫低背景屏蔽</span>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-2xl font-serif font-black text-mineral-950">
+              Canberra HPGe 高純鍺伽瑪射線能譜儀
+            </h3>
+            <p class="text-xs text-mineral-700 font-mono font-bold">
+              輻射防護標準認證 ‧ 活度精確檢驗
+            </p>
+          </div>
+
+          <div class="overflow-hidden rounded-xl aspect-[16/9] bg-slate-100 border border-slate-200/80">
+            <img src="assets/images/instrument_radiation_hpge_historical.webp" alt="Canberra HPGe 高純鍺伽瑪射線能譜儀" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          </div>
+
+          <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            專為日本進口食品、深海水產及民生食材精密量測銫-134、銫-137、碘-131等放射性元素。配備重型純鉛屏蔽室，全天候監測輻射殘留污染。
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 6 大高階分析機隊型錄 (Scientific Equipment Grid) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 01 LC-MS/MS -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4 hover:border-mineral-500 transition-colors shadow-editorial">
+          <div class="h-44 rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/instrument_lc_msms_historical.webp" alt="LC-MS/MS 超高效液相層析串聯質譜儀" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-bold text-mineral-700">LC-MS/MS</span>
+              <span class="text-ink-faint">ppb/ppt 等級</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-mineral-950">超高效液相層析串聯三段四極柱質譜儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              農藥殘留、動物用藥、瘦肉精、真菌毒素、塑化劑、三聚氰胺等超微量定性與定量分析。
+            </p>
+          </div>
+        </div>
+
+        <!-- 02 GC-MS/MS -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4 hover:border-mineral-500 transition-colors shadow-editorial">
+          <div class="h-44 rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/instrument_gc_ms_historical.webp" alt="GC-MS/MS 氣相層析串聯質譜儀" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-bold text-mineral-700">GC-MS/MS</span>
+              <span class="text-ink-faint">高解析度層析</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-mineral-950">氣相層析串聯質譜儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              多重殘留農藥、環境荷爾蒙、揮發性有機物、多氯聯苯等脂溶性有害物檢驗。
+            </p>
+          </div>
+        </div>
+
+        <!-- 03 ICP-MS -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4 hover:border-mineral-500 transition-colors shadow-editorial">
+          <div class="h-44 rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/instrument_icp_ms_historical.webp" alt="ICP-MS 感應偶合電漿質譜儀" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-bold text-mineral-700">ICP-MS</span>
+              <span class="text-ink-faint">超微量元素</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-mineral-950">感應偶合電漿質譜儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              食品中重金屬（鉛、鎘、汞、砷）及礦物質微量元素極微量分析。
+            </p>
+          </div>
+        </div>
+
+        <!-- 04 HPLC -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4 hover:border-mineral-500 transition-colors shadow-editorial">
+          <div class="h-44 rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/instrument_hplc_historical.webp" alt="HPLC 高效液相層析儀" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-bold text-mineral-700">HPLC</span>
+              <span class="text-ink-faint">DAD / FLD / RI</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-mineral-950">高效液相層析儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              防腐劑、人工甜味劑、黃麴毒素、順丁烯二酸、維生素含量精密測定。
+            </p>
+          </div>
+        </div>
+
+        <!-- 05 GC-FID -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4 hover:border-mineral-500 transition-colors shadow-editorial">
+          <div class="h-44 rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/instrument_gc_historical.webp" alt="GC-FID 氣相層析儀" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-bold text-mineral-700">GC-FID</span>
+              <span class="text-ink-faint">火焰離子化檢測</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-mineral-950">氣相層析儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              油脂中脂肪酸組成、反式脂肪酸、天然物香氣成分定性分析。
+            </p>
+          </div>
+        </div>
+
+        <!-- 06 生乳光譜與總菌分析儀 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4 hover:border-mineral-500 transition-colors shadow-editorial">
+          <div class="h-44 rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/instrument_milk_scanner_historical.webp" alt="Foss 生乳成分與體細胞分析系統" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="font-bold text-mineral-700">FOSS MILK SCAN</span>
+              <span class="text-ink-faint">歐洲同步</span>
+            </div>
+            <h4 class="font-serif font-bold text-base text-mineral-950">全自動生乳總菌與體細胞分析儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              購置歐洲最新生乳檢驗設備，把關酪農生乳總生菌數、體細胞數及全項成分分析。
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 輔助物理與輻射分析儀器配置 (Swiss Editorial 4-Column Row) -->
+      <div class="pt-6 hairline-t space-y-4">
+        <div class="flex items-center justify-between text-xs font-mono text-mineral-600">
+          <span class="font-bold uppercase tracking-widest">[AUXILIARY FLEET] ‧ 物理性、包材阻隔與輻射能譜設備</span>
+          <span>SPECIALIZED INSTRUMENTS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 bg-paper border border-slate-200 rounded-xl space-y-1.5">
+            <span class="text-[10px] font-mono font-bold text-mineral-600">TEXTURE &amp; COLOR</span>
+            <h4 class="font-serif font-bold text-sm text-mineral-950">物性分析儀 ‧ 色差計</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">左(物性分析儀) 右(色差計) — 食品質地物性、脆度彈性與外觀色澤定量測定。</p>
+          </div>
+          <div class="p-4 bg-paper border border-slate-200 rounded-xl space-y-1.5">
+            <span class="text-[10px] font-mono font-bold text-mineral-600">PARTICLE SIZE</span>
+            <h4 class="font-serif font-bold text-sm text-mineral-950">雷射粒徑分析儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">粉體原料與乳化懸浮液微米級顆粒粒徑分佈精密分析。</p>
+          </div>
+          <div class="p-4 bg-paper border border-slate-200 rounded-xl space-y-1.5">
+            <span class="text-[10px] font-mono font-bold text-mineral-600">PACKAGING BARRIER</span>
+            <h4 class="font-serif font-bold text-sm text-mineral-950">包材氧氣/水蒸氣透過率測定儀</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">食品包裝薄膜與容器之阻氣、阻濕性能及保存期限安全評估。</p>
+          </div>
+          <div class="p-4 bg-paper border border-slate-200 rounded-xl space-y-1.5">
+            <span class="text-[10px] font-mono font-bold text-mineral-600">RADIATION SPECTROSCOPY</span>
+            <h4 class="font-serif font-bold text-sm text-mineral-950">高靈敏度多核種能譜分析儀(輻射檢測)</h4>
+            <p class="text-xs text-ink-muted leading-relaxed">環境水質與各類進口原料多核種放射性核種高靈敏能譜監測。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. SECTION 02：8 大檢驗範疇 ‧ 涵蓋數百項法定規格 -->
+  <section id="services" class="py-20 lg:py-28 scroll-mt-24 hairline-b bg-paper paper-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+      <!-- 區段頁首與領域摘要條 -->
+      <div class="space-y-6 pb-8 border-b border-mineral-200/80">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest block">
+              [SECTION 02] ‧ 8 MAJOR TESTING DISCIPLINES
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-black text-mineral-950 tracking-tight">
+              8 大檢驗範疇 ‧ 涵蓋數百項法定規格
+            </h2>
+          </div>
+          <p class="text-sm text-ink-muted max-w-xl leading-relaxed">
+            恪遵衛福部公告之標準檢驗方法與 ISO/IEC 17025 國際規範，為原料溯源、製程監控與成品驗收提供全方位防線。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-mineral-200/60 text-xs">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-mineral-800">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-mineral-200/90 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-mineral-800"></span>
+              <span>01–04 微量元素 ‧ 營養法規 ‧ 農畜殘留</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-mineral-200/90 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+              <span>05–08 包材溶出 ‧ 微生物 ‧ 毒素 ‧ 分子生物</span>
+            </span>
+          </div>
+          <a href="#services-directory" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-mineral-900 font-semibold hover:bg-mineral-100/80 transition-colors">
+            <span>前往下方 93 項法定檢驗細項總表</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 區塊 A：瑞士科研標本矩陣 (Swiss Analytical Specimen Matrix) -->
+      <div class="rounded-2xl border border-mineral-200/90 bg-white overflow-hidden shadow-editorial">
+
+        <!-- GROUP A 標頭列 -->
+        <div class="px-5 sm:px-6 py-3.5 bg-mineral-50/90 border-b border-mineral-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-mineral-950 tracking-wide">GROUP A ‧ 元素、營養與農畜殘留分析</span>
+          <span class="font-mono text-[11px] font-semibold text-mineral-700">ICP-MS ‧ LC-MS/MS ‧ GC-MS/MS</span>
+        </div>
+
+        <!-- GROUP A 4 欄細線矩陣 (SCOPE 01–04) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-mineral-200/75">
+
+          <!-- 01 重金屬 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">01</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">ICP-MS</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8.66 5v8L12 21l-8.66-5V8L12 3z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">重金屬檢驗分析</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                配備感應耦合電漿質譜儀(ICP-MS)，量測原料、水質、食品中微量鉛、鎘、汞、砷、銅等有害元素。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>鉛、鎘、汞、砷超微量定量</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>飲用水、水產、中草藥檢測</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-additives" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應檢驗與添加物細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 食品營養標示 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">02</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">法規標示</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 6h6m-6 4h4"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">食品營養標示</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                依據法規出具完整熱量、蛋白質、脂肪、碳水化合物、糖、鈉、飽和脂肪、反式脂肪之權威分析數據。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>台灣法定營養八大標示</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>美加美規十四大營養標示</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-nutrition" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應營養成分 17 細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 農藥多重殘留 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">03</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">410+ 項</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20V10m0 0C12 6.5 9 4 5 4c0 4 2.5 6 7 6zm0 0c0-3.5 3-6 7-6 0 4-2.5 6-7 6z"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">農藥多重殘留檢驗</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                以雙質譜串聯系統 (LC-MS/MS + GC-MS/MS)，全方位篩檢衛福部公告最新 410+ 項多重殘留農藥。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>衛福部公告 410+ 項殘留檢驗</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>茶葉、生鮮蔬果、五穀雜糧</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-pesticides" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應農藥與殘留 21 細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 動物用藥與瘦肉精 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">04</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">β-Agonists</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">動物用藥與瘦肉精</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                針對肉品、水產品及蛋乳製品，嚴格監控乙型受體素(瘦肉精)、抗生素、磺胺劑及氯黴素類用藥殘留。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>乙型受體素多重分析 (萊克多巴胺)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>硝基呋喃、氯黴素超微量監測</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-pesticides" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應殘留藥物 21 細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- GROUP B 標頭列 -->
+        <div class="px-5 sm:px-6 py-3.5 bg-mineral-50/90 border-y border-mineral-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-mineral-950 tracking-wide">GROUP B ‧ 包材溶出、微生物、真菌毒素與分子生物</span>
+          <span class="font-mono text-[11px] font-semibold text-mineral-700">HPLC ‧ 微生物培養 ‧ Real-Time PCR</span>
+        </div>
+
+        <!-- GROUP B 4 欄細線矩陣 (SCOPE 05–08) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-mineral-200/75">
+
+          <!-- 05 塑化劑與包材溶出 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">05</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">DEHP / BPA</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L5.5 17A2.5 2.5 0 007.7 21h8.6a2.5 2.5 0 002.2-4L14 8.5V3"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">塑化劑與包材溶出</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                超微量定性定量鄰苯二甲酸酯類(DEHP, DBP, BBP等)，以及食品器具容器包裝衛生標準溶出試驗。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>鄰苯二甲酸酯類超微量檢驗</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>雙酚A (BPA)、重金屬溶出試驗</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-additives" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應添加物與汙染物 23 細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 微生物與病原菌檢測 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">06</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">衛生指標菌</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10" r="1.3"/><circle cx="14.5" cy="10.5" r="1"/><circle cx="11.5" cy="14.5" r="1.4"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">微生物與病原菌檢測</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                食品衛生指標菌與特定食中毒病原菌培養分析，保障即食食品與冷凍生鮮之衛生安全品質。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>總生菌數、大腸桿菌群、大腸桿菌</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>沙門氏菌、金黃色葡萄球菌</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-micro" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應食品微生物 12 細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 07 真菌毒素檢驗分析 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">07</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">Aflatoxins</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zM10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">真菌毒素檢驗分析</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                監測穀物、堅果、咖啡豆及中藥材之黃麴毒素 (B1, B2, G1, G2)、赭麴毒素A及棒麴毒素危害因子。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>總黃麴毒素 (Aflatoxins) 分析</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>赭麴毒素 A (Ochratoxin A) 定量</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-pesticides" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應毒物與毒素 21 細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 08 基改與摻偽分子生物學 -->
+          <article class="scope-plate group flex flex-col justify-between p-6 lg:p-7 bg-white hover:bg-mineral-50/50">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="font-mono text-2xl font-black tabular-nums text-mineral-500/75 group-hover:text-mineral-900 transition-colors block leading-none">08</span>
+                  <span class="inline-block font-mono text-[11px] font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2 py-0.5 rounded">Real-Time PCR</span>
+                </div>
+                <div class="w-9 h-9 rounded-lg bg-mineral-50 border border-mineral-200/80 text-mineral-800 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4c3 3 7 3 10 0M7 20c3-3 7-3 10 0M7 4c0 5 10 11 10 16M17 4c0 5-10 11-10 16M9 8h6M9 16h6"/></svg>
+                </div>
+              </div>
+              <h3 class="text-[18px] font-serif font-bold text-mineral-950 leading-snug mt-5">基改與摻偽分子生物學</h3>
+              <p class="text-[13.5px] leading-[1.7] text-ink-muted mt-2.5">
+                透過即時定量聚合酶連鎖反應(Real-Time PCR)進行基改黃豆/玉米定性定量與肉品素食摻偽鑑別。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mineral-100 space-y-3">
+              <ul class="text-xs text-mineral-900 font-medium space-y-1.5">
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>Real-Time PCR 基改 GMO 分析</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>素食中動物性成分、肉品摻偽鑑定</span>
+                </li>
+              </ul>
+              <button type="button" data-jump-cat="cat-general" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-mineral-50/80 hover:bg-mineral-900 text-mineral-800 hover:text-white border border-mineral-200/80 text-xs font-semibold flex items-center justify-between transition-colors">
+                <span>對應一般與基改 20 細項</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- 區塊 B1：法定規格檢測細項工作台 (Interactive Accredited Testing Directory) -->
+      <div id="services-directory" class="pt-10 scroll-mt-24 border-t border-mineral-200/80 space-y-6">
+
+        <!-- 標題與認證徽章 -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest block">
+              [DIRECTORY] ‧ 法定常態檢測項目與成分分析總表
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-serif font-black text-mineral-950 tracking-tight">
+              服務項目與各國營養標示規格化
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-2 self-start sm:self-auto text-xs font-mono font-semibold text-mineral-800 bg-white border border-mineral-200 px-3.5 py-1.5 rounded-full shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <span>TAF 2065 ‧ TFDA 035 認證範圍</span>
+          </span>
+        </div>
+
+        <!-- 雙重工具列：即時搜尋 + 展開/收合控制 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white p-3 sm:p-4 rounded-xl border border-mineral-200/90 shadow-editorial">
+          <div class="relative flex-1">
+            <label for="directory-search" class="sr-only">即時篩選 93 項檢測細項</label>
+            <svg class="w-4 h-4 text-ink-faint absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input id="directory-search" type="search" autocomplete="off"
+              placeholder="即時篩選 93 項檢測細項（例：黃麴毒素、E.coli、苯甲酸、Brix、瘦肉精）"
+              class="w-full min-h-[44px] pl-10 pr-20 py-2 rounded-lg bg-paper border border-mineral-200 text-sm text-mineral-950 placeholder:text-ink-faint focus:border-mineral-800 focus:bg-white transition-colors">
+            <button id="directory-clear-search" type="button" hidden
+              class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-md text-xs font-semibold text-mineral-800 bg-mineral-100 hover:bg-mineral-200 transition-colors">
+              清除 ✕
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <span id="directory-status-badge" class="text-xs font-mono font-semibold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-3 py-2 rounded-lg tabular-nums">
+              5 大領域 ‧ 共 93 項
+            </span>
+            <button id="directory-toggle-all" type="button" aria-pressed="false"
+              class="min-h-[44px] px-4 py-2 rounded-lg bg-mineral-50 hover:bg-mineral-900 text-mineral-900 hover:text-white border border-mineral-200 text-xs font-semibold transition-colors">
+              展開全部 93 項
+            </button>
+          </div>
+        </div>
+
+        <!-- 雙欄 Master-Detail 瑞士目錄架構 -->
+        <div class="rounded-2xl border border-mineral-200/90 bg-white overflow-hidden shadow-editorial grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- 左欄：5 大檢驗類別索引 TabList -->
+          <div class="lg:col-span-4 bg-mineral-50/75 border-b lg:border-b-0 lg:border-r border-mineral-200/80 p-3 sm:p-4">
+            <div class="px-2 pb-2.5 text-[11px] font-mono font-bold text-mineral-500 uppercase tracking-wider">
+              檢測類別索引 (5 CATEGORIES)
+            </div>
+            <div role="tablist" aria-label="法定常態檢測項目分類" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 custom-thin-scrollbar">
+
+              <button type="button" role="tab" id="tab-cat-micro" aria-controls="panel-cat-micro" aria-selected="true"
+                data-dir-tab="cat-micro"
+                class="dir-tab-btn shrink-0 lg:shrink w-64 sm:w-auto lg:w-full min-h-[44px] text-left p-3.5 rounded-xl border border-mineral-200/80 bg-white hover:border-mineral-500 flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="dir-tab-num font-mono text-xs font-bold text-mineral-500 tabular-nums">01</span>
+                    <span class="font-serif font-bold text-sm leading-snug">食品微生物</span>
+                  </div>
+                  <div class="dir-tab-en font-mono text-[11px] text-ink-muted truncate">Food Microorganisms</div>
+                </div>
+                <span class="dir-tab-count shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-mineral-50 text-mineral-800 border border-mineral-200/80 tabular-nums">12 項</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-cat-nutrition" aria-controls="panel-cat-nutrition" aria-selected="false"
+                data-dir-tab="cat-nutrition"
+                class="dir-tab-btn shrink-0 lg:shrink w-64 sm:w-auto lg:w-full min-h-[44px] text-left p-3.5 rounded-xl border border-mineral-200/80 bg-white hover:border-mineral-500 flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="dir-tab-num font-mono text-xs font-bold text-mineral-500 tabular-nums">02</span>
+                    <span class="font-serif font-bold text-sm leading-snug">食品營養成分</span>
+                  </div>
+                  <div class="dir-tab-en font-mono text-[11px] text-ink-muted truncate">Food Nutrition Values</div>
+                </div>
+                <span class="dir-tab-count shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-mineral-50 text-mineral-800 border border-mineral-200/80 tabular-nums">17 項</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-cat-additives" aria-controls="panel-cat-additives" aria-selected="false"
+                data-dir-tab="cat-additives"
+                class="dir-tab-btn shrink-0 lg:shrink w-72 sm:w-auto lg:w-full min-h-[44px] text-left p-3.5 rounded-xl border border-mineral-200/80 bg-white hover:border-mineral-500 flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="dir-tab-num font-mono text-xs font-bold text-mineral-500 tabular-nums">03</span>
+                    <span class="font-serif font-bold text-sm leading-snug">食品添加物及其它特殊物質和汙染物</span>
+                  </div>
+                  <div class="dir-tab-en font-mono text-[11px] text-ink-muted truncate">Food Additives &amp; Special Contaminants</div>
+                </div>
+                <span class="dir-tab-count shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-mineral-50 text-mineral-800 border border-mineral-200/80 tabular-nums">23 項</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-cat-pesticides" aria-controls="panel-cat-pesticides" aria-selected="false"
+                data-dir-tab="cat-pesticides"
+                class="dir-tab-btn shrink-0 lg:shrink w-72 sm:w-auto lg:w-full min-h-[44px] text-left p-3.5 rounded-xl border border-mineral-200/80 bg-white hover:border-mineral-500 flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="dir-tab-num font-mono text-xs font-bold text-mineral-500 tabular-nums">04</span>
+                    <span class="font-serif font-bold text-sm leading-snug">農藥分析 ‧ 食品中殘留藥物 ‧ 毒物檢測</span>
+                  </div>
+                  <div class="dir-tab-en font-mono text-[11px] text-ink-muted truncate">Pesticides · Drugs Residues · Toxic Test</div>
+                </div>
+                <span class="dir-tab-count shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-mineral-50 text-mineral-800 border border-mineral-200/80 tabular-nums">21 項</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-cat-general" aria-controls="panel-cat-general" aria-selected="false"
+                data-dir-tab="cat-general"
+                class="dir-tab-btn shrink-0 lg:shrink w-64 sm:w-auto lg:w-full min-h-[44px] text-left p-3.5 rounded-xl border border-mineral-200/80 bg-white hover:border-mineral-500 flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-2">
+                    <span class="dir-tab-num font-mono text-xs font-bold text-mineral-500 tabular-nums">05</span>
+                    <span class="font-serif font-bold text-sm leading-snug">食品一般分析</span>
+                  </div>
+                  <div class="dir-tab-en font-mono text-[11px] text-ink-muted truncate">General analysis in Food</div>
+                </div>
+                <span class="dir-tab-count shrink-0 font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-mineral-50 text-mineral-800 border border-mineral-200/80 tabular-nums">20 項</span>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- 右欄：雙語標本清單工作台 -->
+          <div class="lg:col-span-8 p-5 sm:p-7 bg-white space-y-8">
+
+            <!-- 空搜尋狀態 -->
+            <div id="directory-empty-state" hidden class="py-12 px-6 text-center rounded-xl bg-mineral-50/70 border border-dashed border-mineral-200 space-y-3">
+              <p class="font-serif font-bold text-base text-mineral-950">查無符合關鍵字的檢測細項</p>
+              <p class="text-xs text-ink-muted">請嘗試輸入其他中英文名稱或學名（例如：黃麴毒素、E.coli、苯甲酸、Brix）。</p>
+              <button id="directory-empty-reset" type="button" class="min-h-[40px] px-4 py-2 rounded-lg bg-mineral-900 text-white hover:bg-mineral-800 text-xs font-semibold transition-colors">
+                清除搜尋條件
+              </button>
+            </div>
+
+            <!-- Panel 01: 食品微生物 Food Microorganisms (12 項) -->
+            <section role="tabpanel" id="panel-cat-micro" aria-labelledby="tab-cat-micro" data-dir-panel="cat-micro" class="space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-mineral-200/80">
+                <div>
+                  <h4 class="font-serif font-bold text-lg text-mineral-950">食品微生物 Food Microorganisms</h4>
+                  <p class="text-xs text-ink-muted mt-0.5">食品衛生指標菌、飲用水微生物與食中毒病原菌培養鑑定</p>
+                </div>
+                <span class="font-mono text-xs font-bold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2.5 py-1 rounded-md tabular-nums" data-panel-count>12 項</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>總生菌數</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Total plate count</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>大腸桿菌群</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Coliform</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>大腸桿菌</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>E.coli</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>金黃色葡萄球菌</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Staphylococcus aureus</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>仙人掌桿菌(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Bacillus cereus(Qualitative)</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>黴菌&amp;母菌</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Mold &amp; Yeast</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>水中總生菌數</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Total plate count in Water</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>水中大腸桿菌群</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Coliform in Water</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>乳酸菌</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Lactic acid bacteria</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>李斯特菌(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Listeria monocytogenes (Qualitative)</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>腸炎弧菌(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Vibrio parahaemolyticus(Qualitative)</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>沙門氏菌(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Salmonella(Qualitative)</div></div>
+              </div>
+            </section>
+
+            <!-- Panel 02: 食品營養成分 Food Nutrition Values (17 項) -->
+            <section role="tabpanel" id="panel-cat-nutrition" aria-labelledby="tab-cat-nutrition" data-dir-panel="cat-nutrition" class="space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-mineral-200/80">
+                <div>
+                  <h4 class="font-serif font-bold text-lg text-mineral-950">食品營養成分 Food Nutrition Values</h4>
+                  <p class="text-xs text-ink-muted mt-0.5">一般成分、脂肪酸組成、糖類分析與水/脂溶性維生素含量定量</p>
+                </div>
+                <span class="font-mono text-xs font-bold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2.5 py-1 rounded-md tabular-nums" data-panel-count>17 項</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>水分</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Moisture</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>粗灰分</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Ash</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>粗脂肪</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Crude Fat</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>飽和脂肪酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Saturated Fatty Acids</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>反式脂肪酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Trans-fatty Acids</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>脂肪酸百分組成</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Fatty Acid Composition</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>膳食纖維</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Dietary Fiber</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>維生素A</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Vitamin A</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>維生素C</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Vitamin C</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>維生素E</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Vitamin E</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>總糖</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Total sugar</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>果糖</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Fructose</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>葡萄糖</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Glucose</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>蔗糖</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Sucrose</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>麥芽糖</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Maltose</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>乳糖</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Lactose</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>粗蛋白</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Crude Protein</div></div>
+              </div>
+            </section>
+
+            <!-- Panel 03: 食品添加物及其它特殊物質和汙染物 (23 項) -->
+            <section role="tabpanel" id="panel-cat-additives" aria-labelledby="tab-cat-additives" data-dir-panel="cat-additives" class="space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-mineral-200/80">
+                <div>
+                  <h4 class="font-serif font-bold text-lg text-mineral-950">食品添加物及其它特殊物質和汙染物 Food Additives and Other Special Contaminants</h4>
+                  <p class="text-xs text-ink-muted mt-0.5">防腐劑、對羥基苯甲酸酯類、人工甜味劑、漂白劑及特殊添加物檢驗</p>
+                </div>
+                <span class="font-mono text-xs font-bold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2.5 py-1 rounded-md tabular-nums" data-panel-count>23 項</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>苯甲酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Benzoic Acid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>己二烯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Sorbic Acid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>去水醋酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Dehydroacetic Acid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>丙酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Propionic Acid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>水楊酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Salicylic Acid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>對羟苯甲酸甲酯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Methyl p-hydroxy benzoate</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>對羟苯甲酸乙酯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Ethyl p-hydroxy benzoate</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>對羟苯甲酸異丙酯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Isopropyl p-hydroxy benzoate</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>對羟苯甲酸丙酯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Propyl p-hydroxy benzoate</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>對羟苯甲酸丁酯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Buthyl p-hydroxy benzoate</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>對羟苯甲酸異丁酯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Isobuthyl p-hydroxy benzoate</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>硼砂</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Borax</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>聯苯</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Biphenyl</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>糖精</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Saccharin</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>阿斯巴甜</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Aspartame</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>環己基(代)磺醯胺酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Cyclamate</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>山梨醇</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Sorbitol</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>麥芽糖醇</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Maltitol</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>甘精</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Dulcin</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>醋磺內酯鉀</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Acesulfame Potassium</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>人工色素</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Artificial Colors</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>二氧化硫(定量)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>SO2 ( Quantitative)</div></div>
+                <div class="specimen-item sm:col-span-2 p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>食品添加物-丙酸鈣水不溶物</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Food Additives- water-insoluble Calcium Propionate</div></div>
+              </div>
+            </section>
+
+            <!-- Panel 04: 農藥分析 ‧ 食品中殘留藥物 ‧ 毒物檢測 (21 項) -->
+            <section role="tabpanel" id="panel-cat-pesticides" aria-labelledby="tab-cat-pesticides" data-dir-panel="cat-pesticides" class="space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-mineral-200/80">
+                <div>
+                  <h4 class="font-serif font-bold text-lg text-mineral-950">農藥分析 Pesticides Analysis ‧ 食品中殘留藥物 Drugs Residues in Food ‧ 毒物檢測 Toxic Test</h4>
+                  <p class="text-xs text-ink-muted mt-0.5">油脂品質指標、乳品快篩、動物用藥多重殘留、瘦肉精、真菌毒素及農藥殘留</p>
+                </div>
+                <span class="font-mono text-xs font-bold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2.5 py-1 rounded-md tabular-nums" data-panel-count>21 項</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>酸價</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Acid Value</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>過氧化價</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Peroxide Value</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>游離脂肪酸</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Free Fatty Acid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>青黴素快速檢測(乳品) (定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>乳品快速篩檢（定性）</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>四環素快速檢測(乳品) (定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>乳品快速篩檢（定性）</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>磺胺劑(SMT/SDM)快速檢測(乳品) (定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>乳品快速篩檢（定性）</div></div>
+                <div class="specimen-item sm:col-span-2 p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>氯黴素、氟甲磺氯黴素、甲磺氯黴素</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Chloramphenicol、Thiamphenicol、Florfenicol</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>乳品中氯黴素檢測(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>乳品殘留篩檢（定性）</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>孔雀綠及其代謝物</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Malachite Green and its Metabolit</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>硝基呋喃代謝物</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Nitrofuran Metabolites</div></div>
+                <div class="specimen-item sm:col-span-2 p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>四環黴素、羥四環黴素、氯四環黴素、脫氧羥四環黴素</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>四環黴素類殘留藥物檢測</div></div>
+                <div class="specimen-item sm:col-span-2 p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>乙型受體素(瘦肉精)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>β-Agonists (萊克多巴胺、沙丁胺醇、特比林、克倫特倫、齊帕特羅、賽曼特羅、妥洛特羅)</div></div>
+                <div class="specimen-item sm:col-span-2 p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>抗氧化劑</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Antioxidant (二丁基烴基甲苯BHT、丁基烴基甲氧苯BHA、第三丁基烴醌TBHQ)</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>桔黴素</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Citrinin</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>丙烯醯胺</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Acrylamide</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>黃麴毒素 (B1,B2,G1,G2)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Aflatoxins</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>多重農藥殘留</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Multi-pesticides Residues</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>三聚氰胺</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Melamine</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>甲醛</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Formaldehyde</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>香豆素</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Coumarin</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>過氧化氫(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Hydrogen peroxide(Qualitative)</div></div>
+              </div>
+            </section>
+
+            <!-- Panel 05: 食品一般分析 General analysis in Food (20 項) -->
+            <section role="tabpanel" id="panel-cat-general" aria-labelledby="tab-cat-general" data-dir-panel="cat-general" class="space-y-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-mineral-200/80">
+                <div>
+                  <h4 class="font-serif font-bold text-lg text-mineral-950">食品一般分析 General analysis in Food</h4>
+                  <p class="text-xs text-ink-muted mt-0.5">物化性質測定、鮮度指標、咖啡因/膽固醇含量及基因改造食品定性</p>
+                </div>
+                <span class="font-mono text-xs font-bold text-mineral-800 bg-mineral-50 border border-mineral-200/80 px-2.5 py-1 rounded-md tabular-nums" data-panel-count>20 項</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>乳脂肪</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Milk Fat</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>胺基態氮</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Nitrogen of Amino acid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>甲醛態氮</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Nitrogen of Formaldehyde</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>亞硝酸鹽</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Nitrite</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>水活性</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Water Activity</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>糖度</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Brix</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>酸度</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Acidity</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>熔點</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Melting Point</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>酸鹼值</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>pH Value</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>鹽度</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Salty Value</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>比重</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Specific Gravity</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>總固形物</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Total Solid</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>揮發性鹽基態氮</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Volatile Basic Nitrogen</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>夾雜物</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Foreign Matters</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>米的新鮮度</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Freshness Meter</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>膽固醇</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Cholesterol</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>咖啡因</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Caffeine</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>酒類中甲醇(定量)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Methanol in Wine (Quantitative)</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>黃豆基因改造檢測(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Soybean GMO Test (Qualitative)</div></div>
+                <div class="specimen-item p-3.5 rounded-xl border border-mineral-200/70 bg-paper/60" data-dir-item><div class="text-[13.5px] font-semibold text-mineral-950 leading-snug" data-dir-text>玉米基因改造檢測(定性)</div><div class="text-[11.5px] font-mono text-ink-muted mt-1 leading-relaxed" data-dir-text>Corn GMO Test (Qualitative)</div></div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 區塊 B2：各國營養標示格式化服務（深礦綠期刊旗艦橫幅） -->
+      <div id="nutrition-format-band" class="rounded-2xl bg-mineral-950 text-white p-6 sm:p-8 lg:p-10 shadow-plate border border-mineral-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- 左欄：服務說明與 5 大法規標準標籤 -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="space-y-2">
+              <span class="text-[11px] font-mono font-bold text-emerald-300 uppercase tracking-wider block">
+                INTERNATIONAL NUTRITION LABELING ‧ 多國法規格式轉換
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-serif font-black text-white tracking-tight">
+                各國營養標示格式化服務
+              </h3>
+            </div>
+
+            <p class="text-sm text-white/80 leading-relaxed">
+              義美食品公司實驗室不僅提供檢驗，更可以幫客戶將檢驗結果格式化，直接提供客戶完整的營養標示：台灣版八大營養標示、美/加十四大營養標示 14 Item Nutritional Facts（熱量、蛋白質、脂肪、飽和脂肪、反式脂肪、碳水化合物、鈉、鈣、鐵、膳食纖維、膽固醇、總糖、維生素A、維生素C）、香港八大營養標示 Nutritional Information、香港九大營養標示、紐澳版營養標示。
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="p-3 rounded-xl bg-white/[0.06] border border-white/15 space-y-0.5">
+                <span class="text-[11px] font-mono font-bold text-emerald-300 block">台灣版</span>
+                <span class="text-xs font-semibold text-white">八大營養標示</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.06] border border-white/15 space-y-0.5">
+                <span class="text-[11px] font-mono font-bold text-emerald-300 block">美 / 加版</span>
+                <span class="text-xs font-semibold text-white leading-snug block">十四大營養標示 (14 Item Nutritional Facts)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.06] border border-white/15 space-y-0.5">
+                <span class="text-[11px] font-mono font-bold text-emerald-300 block">香港版</span>
+                <span class="text-xs font-semibold text-white">八大營養標示 (Nutritional Information)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.06] border border-white/15 space-y-0.5">
+                <span class="text-[11px] font-mono font-bold text-emerald-300 block">香港版 / 紐澳版</span>
+                <span class="text-xs font-semibold text-white">香港九大營養標示 ‧ 紐澳版營養標示</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="#contact" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-500 text-mineral-950 hover:bg-emerald-400 font-bold text-xs transition-colors shadow-lg">
+                <span>洽詢各國營養標示委託</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右欄：中英文營養標示對照標本卡 -->
+          <div class="lg:col-span-7">
+            <div class="rounded-xl bg-white/[0.04] border border-white/15 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-white/25">
+                <span class="font-serif font-bold text-base text-white">中英文營養標示對照總表</span>
+                <span class="font-mono text-[11px] font-semibold text-emerald-300 tracking-wider">14 ITEM NUTRITIONAL FACTS + SUGARS</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">熱量</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Calories</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">蛋白質</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Protein</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">脂肪</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Fat</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">飽和脂肪</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Saturated Fatty Acids</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">反式脂肪</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Trans-fatty Acids</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">碳水化合物</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Carbohydrate</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">鈉</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Sodium</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">鈣</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Calcium</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">鐵</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Iron</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">膳食纖維</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Dietary Fiber</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">膽固醇</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Cholesterol</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">總糖</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Total Sugar / Sugars</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">維生素A</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Vitamin A</div></div>
+                <div class="px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/10"><div class="text-xs font-semibold text-white">維生素C</div><div class="font-mono text-[11px] text-emerald-200/90 mt-0.5">Vitamin C</div></div>
+              </div>
+
+              <div class="pt-3 border-t border-white/15 text-[11px] font-mono text-white/70 leading-relaxed">
+                英文標示對照：Calories、Protein、Fat、Saturated Fatty Acids、Trans-fatty Acids、Carbohydrate、Sodium、Calcium、Iron、Dietary Fiber、Cholesterol、Sugars、Total Sugar、Vitamin A、Vitamin C。
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. SECTION 03：沿革、使命宣言與承諾 (About & Philosophy) -->
+  <section id="about" class="py-20 lg:py-28 hairline-b bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest">
+            [SECTION 03] ‧ HISTORY & COMMITMENT
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-black text-mineral-950 tracking-tight leading-tight">
+            二十載自律自檢 ‧ 構築台灣食安防線
+          </h2>
+          <p class="text-sm text-ink-muted leading-relaxed font-sans">
+            義美深信「做餅是老實人的行業」。2005年耗資數億成立食品安全研究室，網羅國內外碩學士檢驗分析專才。除了肩負義美全品項原料與成品的自我監測重任，更對外承接各大公私立機構委託檢驗，出具具備法律效力與國際互認資格之正式報告。
+          </p>
+          
+          <div class="p-4 rounded-xl bg-paper border border-slate-200 space-y-2 font-mono text-xs">
+            <div class="flex items-center justify-between text-mineral-900 font-bold">
+              <span>TAF 認可編號：2065</span>
+              <span>ISO/IEC 17025</span>
+            </div>
+            <div class="flex items-center justify-between text-mineral-900 font-bold">
+              <span>衛福部 TFDA 認可編號：035</span>
+              <span>法定委託檢驗機構</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 核心承諾宣言卡 -->
+          <div class="bg-paper border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5 shadow-editorial">
+            <h3 class="font-serif font-bold text-xl text-mineral-950">
+              以良心與科研，開拓產業最高標準
+            </h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              實驗室嚴格遵循 ISO/IEC 17025 品質管理手冊，定期參與英國 FAPAS 等國際能力試驗，精準度百分之百達標。從食品原料的產地源頭，到消費者手中的成品，每一個環節皆有義美科學家嚴格把關。
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200">
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-mineral-900 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mineral-500"></span>
+                  自律監測與國際標準
+                </span>
+                <p class="text-xs text-ink-muted leading-relaxed">
+                  TAF ISO/IEC 17025 認可，盲樣校準盲測確認，出具具國際 ILAC/APLAC MRA 相互承認效力報告。
+                </p>
+              </div>
+              <div class="space-y-1">
+                <span class="text-xs font-bold text-mineral-900 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mineral-500"></span>
+                  全製程零盲區防護
+                </span>
+                <p class="text-xs text-ink-muted leading-relaxed">
+                  原料進廠逐批快檢、半成品製程監控、成品出廠精密定性定量，構築堅不可摧的食安防火牆。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 歷史原圖照片 (精準呈現) -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl overflow-hidden aspect-[4/3] bg-slate-100 border border-slate-200">
+              <img src="assets/images/douliu_opening_ceremony.webp" alt="食品安全研究所斗六分所啟用典禮" class="w-full h-full object-cover">
+            </div>
+            <div class="rounded-xl overflow-hidden aspect-[4/3] bg-slate-100 border border-slate-200">
+              <img src="assets/images/douliu_lab_instruments.webp" alt="斗六高階檢測儀器現場" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SECTION 04：專屬高階技術研究室 ‧ 雙核心實驗基地 -->
+  <section id="laboratories" class="py-20 lg:py-28 hairline-b bg-paper paper-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest">
+          [SECTION 04] ‧ SPECIALIZED HUBS & FACILITIES
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-serif font-black text-mineral-950 tracking-tight">
+          專屬高階技術研究室 ‧ 雙核心實驗基地
+        </h2>
+        <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+          義美持續引進最尖端設備，自主建構高階檢測防線，守護消費大眾免於看不見的微量污染威脅。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- 基地 1：戴奧辛 / 多氯聯苯研究室 -->
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-editorial space-y-4 p-5">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/lab-dioxin.webp" alt="戴奧辛研究室" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-2">
+            <span class="text-[10px] font-mono font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+              飛克級 (fg/g) 超微量
+            </span>
+            <h3 class="font-serif font-bold text-lg text-mineral-950">戴奧辛 / 多氯聯苯研究室</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              引進高解析度氣相層析高解析質譜儀 (HRGC/HRMS)，為國內民間食品廠極少數具備自主精準檢測極微量戴奧辛與戴奧辛樣多氯聯苯能力之專業研究室。曾於日本京都第39屆國際戴奧辛研討會發表成果。
+            </p>
+          </div>
+        </div>
+
+        <!-- 基地 2：食品輻射檢驗研究室 -->
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-editorial space-y-4 p-5">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/lab-radiation.webp" alt="食品輻射檢驗研究室" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-2">
+            <span class="text-[10px] font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+              低背景純鉛室屏蔽
+            </span>
+            <h3 class="font-serif font-bold text-lg text-mineral-950">食品輻射檢驗研究室</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              台灣第一家擁有食品輻射檢測設備之民間食品業者。配置超低背景鉛屏蔽高純鍺偵檢器 (HPGe Gamma-Ray Spectrometer)，精準檢測食品中放射性核種銫-134、銫-137 及碘-131。
+            </p>
+          </div>
+        </div>
+
+        <!-- 基地 3：歐洲高階生乳分析線 -->
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-editorial space-y-4 p-5">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-slate-100">
+            <img src="assets/images/lab-dairy.webp" alt="生乳分析線" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-2">
+            <span class="text-[10px] font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+              歐洲同步全檢線
+            </span>
+            <h3 class="font-serif font-bold text-lg text-mineral-950">歐洲高階生乳分析線</h3>
+            <p class="text-xs text-ink-muted leading-relaxed">
+              購置歐洲最新生乳檢驗設備，引進生乳總生菌數與體細胞數分析儀，快速評定生乳品質與乳脂肪酸成分，落實溯源品管把關。
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. SECTION 05：委託試驗標準 6 步作業流程 (Standard Testing Protocol) -->
+  <section id="process" class="py-20 lg:py-28 hairline-b bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 hairline-b">
+        <div class="space-y-2">
+          <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest">
+            [SECTION 05] ‧ STANDARD TESTING PROTOCOL
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-black text-mineral-950 tracking-tight">
+            委託試驗標準 6 步作業流程
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-ink-muted max-w-xl leading-relaxed">
+          遵循國際 ISO/IEC 17025 規範與衛福部認證標準，落實盲樣登錄與雙重品保核發。
+        </p>
+      </div>
+
+      <!-- 6 步流程 (瑞士橫向編號軸線) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+        
+        <div class="space-y-3 p-4 bg-paper rounded-xl border border-slate-200">
+          <span class="font-mono text-2xl font-black text-mineral-500">01</span>
+          <h4 class="font-serif font-bold text-base text-mineral-950">諮詢與合約確認</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            依送檢需求與法規標準，評估最適檢測項目、方法與樣品需求量。
+          </p>
+        </div>
+
+        <div class="space-y-3 p-4 bg-paper rounded-xl border border-slate-200">
+          <span class="font-mono text-2xl font-black text-mineral-500">02</span>
+          <h4 class="font-serif font-bold text-base text-mineral-950">填單與送樣</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            下載填妥《委託試驗申請單》，樣品依溫層保存寄達收件中心。
+          </p>
+        </div>
+
+        <div class="space-y-3 p-4 bg-paper rounded-xl border border-slate-200">
+          <span class="font-mono text-2xl font-black text-mineral-500">03</span>
+          <h4 class="font-serif font-bold text-base text-mineral-950">收樣與盲樣編碼</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            檢查外觀完整性，登錄 LIMS 系統並給予專屬盲樣編碼。
+          </p>
+        </div>
+
+        <div class="space-y-3 p-4 bg-paper rounded-xl border border-slate-200">
+          <span class="font-mono text-2xl font-black text-mineral-500">04</span>
+          <h4 class="font-serif font-bold text-base text-mineral-950">前處理與精密上機</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            樣品均質萃取淨化，依標準方法於高階質譜層析儀器進行分析。
+          </p>
+        </div>
+
+        <div class="space-y-3 p-4 bg-paper rounded-xl border border-slate-200">
+          <span class="font-mono text-2xl font-black text-mineral-500">05</span>
+          <h4 class="font-serif font-bold text-base text-mineral-950">數據校正與二階覆核</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            檢量線與盲樣品保確認，由分析專員與報告簽署人雙重覆核。
+          </p>
+        </div>
+
+        <div class="space-y-3 p-4 bg-paper rounded-xl border border-slate-200">
+          <span class="font-mono text-2xl font-black text-mineral-500">06</span>
+          <h4 class="font-serif font-bold text-base text-mineral-950">出具權威認證報告</h4>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            出具具備 TAF 認可標誌與國際互認效力之正式檢驗報告書。
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 委託試驗須知、常見問答 (FAQ) 與送樣注意事項 -->
+      <div class="mt-12 pt-10 hairline-t space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest">[GUIDELINES & FAQ] ‧ 委託須知與合約細項</span>
+            <h3 class="text-2xl font-serif font-black text-mineral-950">委託送樣須知與常見問題解答</h3>
+          </div>
+          <span class="text-xs font-mono text-ink-muted">送檢前請參閱標準作業規範</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-ink-muted leading-relaxed">
+          <!-- 01 送件方式與地址 -->
+          <div class="p-6 bg-paper rounded-xl border border-stone-200/90 shadow-sm space-y-3">
+            <span class="font-mono text-xs font-bold text-mineral-700 bg-mineral-50 px-2 py-0.5 rounded border border-mineral-200">FAQ 01 ‧ 送件指引</span>
+            <h4 class="font-serif font-bold text-sm text-mineral-950">填單與樣品送件方式</h4>
+            <p>A. 業務聯絡/詢價 ➔ B. 報價將費用報給客戶確認回簽 ➔ C. 填寫委託試驗申請單 ➔ D. 樣品送件（客戶自行送件、郵寄或快遞送件、專員前往取回樣品，註：委託試驗申請單隨同樣品寄回） ➔ E. 樣品檢測。</p>
+            <p class="pt-2 border-t border-stone-200 font-mono text-[11px] text-stone-600">實驗室委託檢驗服務地址：33855 桃園市蘆竹區南工路一段11號，聯絡人：林軒宏 先生，專案信箱：lab@imeifoods.com.tw，傳真：(03)322-4423，客服專線：0800-255-999。</p>
+          </div>
+
+          <!-- 02 溫層保存與送樣量 -->
+          <div class="p-6 bg-paper rounded-xl border border-stone-200/90 shadow-sm space-y-3">
+            <span class="font-mono text-xs font-bold text-mineral-700 bg-mineral-50 px-2 py-0.5 rounded border border-mineral-200">FAQ 02 ‧ 樣品規範</span>
+            <h4 class="font-serif font-bold text-sm text-mineral-950">樣品溫層保存與最低送樣量</h4>
+            <p>請依樣品物理特性以常溫、冷藏（0~7°C）或冷凍（-18°C）低溫寄送，避免運送途中變質。固體樣品建議最低 200g~500g，液體樣品 250mL~500mL，微生物檢驗請保持完整原廠未拆封狀態以防環境雜菌二次污染。</p>
+            <p class="pt-2 border-t border-stone-200 font-mono text-[11px] text-stone-600">消費者信箱：service@imeifoods.com.tw ‧ 檢驗諮詢專線：(03) 322-2406</p>
+          </div>
+
+          <!-- 03 報告寄發與複驗 -->
+          <div class="p-6 bg-paper rounded-xl border border-stone-200/90 shadow-sm space-y-3">
+            <span class="font-mono text-xs font-bold text-mineral-700 bg-mineral-50 px-2 py-0.5 rounded border border-mineral-200">FAQ 03 ‧ 報告與複驗</span>
+            <h4 class="font-serif font-bold text-sm text-mineral-950">委託試驗報告寄發、付款與複驗申請</h4>
+            <p>F. 委託試驗報告寄發提供「電子報告」與「紙本報告」雙軌核發；G. 付款方式提供「a. 匯款」、「b. 支票」。常規檢驗約 5~7 個工作天，微生物與農藥質譜約 7~10 個工作天，急件得專案排程加收費用。客戶對檢驗結果有異議時得於收到報告後提出複驗申請，依原保留樣品進行比對。</p>
+            <p class="pt-2 border-t border-stone-200 font-mono text-[11px] text-stone-600">TAF 2065 ‧ TFDA 035 具備法律效力之權威檢驗報告</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. SECTION 06：食安訊息公告與生活常識 (Knowledge & News Archive) -->
+  <section id="knowledge" class="py-20 lg:py-28 hairline-b bg-paper paper-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 hairline-b">
+        <div class="space-y-2">
+          <span class="text-xs font-mono font-bold text-mineral-500 uppercase tracking-widest">
+            [SECTION 06] ‧ FOOD SAFETY KNOWLEDGE & ARCHIVE
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-black text-mineral-950 tracking-tight">
+            訊息公告與食安生活常識
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-ink-muted max-w-xl leading-relaxed">
+          完整收錄歷年官方公文發布、國際能力試驗成果，與實用食安科普檢驗專題。點擊任一項目可開啟圖解彈窗並支援左右切換。
+        </p>
+      </div>
+
+      <!-- 雙欄資訊看板 (左：官方公告時間軸 ✕ 右：食安專家專題) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        <!-- 左欄：官方訊息公告與大事記 (歷年 26 則) -->
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200/90 shadow-editorial space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-stone-200/80">
+            <h3 class="text-lg sm:text-xl font-bold text-mineral-950 font-serif flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span>官方訊息公告與大事記</span>
+            </h3>
+            <span class="text-xs font-mono font-bold text-mineral-800 bg-mineral-50 border border-mineral-200 px-2.5 py-0.5 rounded-full">
+              歷年 26 則
+            </span>
+          </div>
+          <!-- 捲軸容器 -->
+          <div class="relative">
+            <ul id="announcements-scroll-list" class="space-y-3 max-h-[500px] overflow-y-auto pr-2 scroll-smooth custom-thin-scrollbar pb-6">
+              <!-- 由 news-modal-viewer.js 自動渲染完整 26 則，初始提供靜態骨架 -->
+              <li class="p-4 bg-stone-50/70 rounded-xl border border-stone-200/80 hover:border-mineral-700 hover:bg-white space-y-1.5 shadow-sm transition-all cursor-pointer group" data-action="open-news" data-index="0">
+                <div class="flex items-center justify-between">
+                  <span class="text-mineral-800 font-mono text-xs font-bold">2020/04/24</span>
+                  <span class="text-[10px] text-stone-600 font-medium px-2 py-0.5 bg-stone-200/70 rounded">實驗室擴建</span>
+                </div>
+                <div class="font-bold text-mineral-950 text-sm group-hover:text-mineral-800 transition-colors">義美『食品安全研究所-斗六分所』正式啟用</div>
+                <div class="text-[11px] text-stone-500 font-mono flex items-center justify-between pt-1">
+                  <span>附歷史珍貴照片</span>
+                  <span class="text-mineral-700 font-bold group-hover:translate-x-1 transition-transform">閱讀 →</span>
+                </div>
+              </li>
+              <li class="p-4 bg-stone-50/70 rounded-xl border border-stone-200/80 hover:border-mineral-700 hover:bg-white space-y-1.5 shadow-sm transition-all cursor-pointer group" data-action="open-news" data-index="1">
+                <div class="flex items-center justify-between">
+                  <span class="text-mineral-800 font-mono text-xs font-bold">2019/05/06</span>
+                  <span class="text-[10px] text-stone-600 font-medium px-2 py-0.5 bg-stone-200/70 rounded">生乳設備</span>
+                </div>
+                <div class="font-bold text-mineral-950 text-sm group-hover:text-mineral-800 transition-colors">『食品安全研究所』購置歐洲最新生乳檢驗設備</div>
+                <div class="text-[11px] text-stone-500 font-mono flex items-center justify-between pt-1">
+                  <span>附歷史珍貴照片</span>
+                  <span class="text-mineral-700 font-bold group-hover:translate-x-1 transition-transform">閱讀 →</span>
+                </div>
+              </li>
+              <li class="p-4 bg-stone-50/70 rounded-xl border border-stone-200/80 hover:border-mineral-700 hover:bg-white space-y-1.5 shadow-sm transition-all cursor-pointer group" data-action="open-news" data-index="2">
+                <div class="flex items-center justify-between">
+                  <span class="text-mineral-800 font-mono text-xs font-bold">2019/01/11</span>
+                  <span class="text-[10px] text-stone-600 font-medium px-2 py-0.5 bg-stone-200/70 rounded">能力試驗</span>
+                </div>
+                <div class="font-bold text-mineral-950 text-sm group-hover:text-mineral-800 transition-colors">「義美食品股份有限公司實驗室」通過國際「大腸桿菌群、大腸桿菌及李斯特菌」能力試驗</div>
+                <div class="text-[11px] text-stone-500 font-mono flex items-center justify-between pt-1">
+                  <span>官方公報全文</span>
+                  <span class="text-mineral-700 font-bold group-hover:translate-x-1 transition-transform">閱讀 →</span>
+                </div>
+              </li>
+            </ul>
+            <!-- 底部微漸層遮罩提示 -->
+            <div class="pointer-events-none absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-white to-transparent rounded-b-xl"></div>
+          </div>
+        </div>
+
+        <!-- 右欄：食安生活常識與檢驗科普 (專家 9 大專題) -->
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200/90 shadow-editorial space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-stone-200/80">
+            <h3 class="text-lg sm:text-xl font-bold text-mineral-950 font-serif flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span>食安生活常識與檢驗科普</span>
+            </h3>
+            <span class="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              專家 9 大專題
+            </span>
+          </div>
+          <!-- 捲軸容器 -->
+          <div class="relative">
+            <ul id="knowledge-scroll-list" class="space-y-3 max-h-[500px] overflow-y-auto pr-2 scroll-smooth custom-thin-scrollbar pb-6">
+              <!-- 由 news-modal-viewer.js 自動渲染完整 9 大專題，初始提供靜態骨架 -->
+              <li class="p-4 bg-stone-50/70 rounded-xl border border-stone-200/80 hover:border-emerald-700 hover:bg-white space-y-2 shadow-sm transition-all cursor-pointer group" data-action="open-knowledge" data-index="0">
+                <div class="flex items-center justify-between">
+                  <span class="text-emerald-800 font-mono text-xs font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">獸藥殘留檢驗</span>
+                  <span class="text-xs text-stone-400 font-mono">2020/05/12</span>
+                </div>
+                <div class="font-bold text-mineral-950 text-sm group-hover:text-emerald-900 transition-colors">認識瘦肉精與如何檢測肉品中乙型受體素？</div>
+                <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">乙型受體素俗稱瘦肉精。實驗室運用精密 LC-MS/MS 超高效液相串聯質譜技術，可達到 ppb 等級之微量定性定量檢驗，精準把關進口與國產肉品。</p>
+                <div class="text-[11px] text-stone-500 font-mono flex items-center justify-between pt-1">
+                  <span>檢驗流程 SOP ✕ 儀器質譜圖解</span>
+                  <span class="text-emerald-700 font-bold group-hover:translate-x-1 transition-transform">圖解 →</span>
+                </div>
+              </li>
+              <li class="p-4 bg-stone-50/70 rounded-xl border border-stone-200/80 hover:border-emerald-700 hover:bg-white space-y-2 shadow-sm transition-all cursor-pointer group" data-action="open-knowledge" data-index="1">
+                <div class="flex items-center justify-between">
+                  <span class="text-emerald-800 font-mono text-xs font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">食用油脂鑑別</span>
+                  <span class="text-xs text-stone-400 font-mono">2019/10/18</span>
+                </div>
+                <div class="font-bold text-mineral-950 text-sm group-hover:text-emerald-900 transition-colors">以「脂肪酸」組成檢視食用油品摻偽與純度</div>
+                <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">各類植物油具備獨特之脂肪酸指紋光譜。透過氣相層析儀分析飽和、單元不飽和及多元不飽和脂肪酸組成，有效辨識食用油品是否摻偽低價雜油。</p>
+                <div class="text-[11px] text-stone-500 font-mono flex items-center justify-between pt-1">
+                  <span>檢驗流程 SOP ✕ 儀器質譜圖解</span>
+                  <span class="text-emerald-700 font-bold group-hover:translate-x-1 transition-transform">圖解 →</span>
+                </div>
+              </li>
+            </ul>
+            <!-- 底部微漸層遮罩提示 -->
+            <div class="pointer-events-none absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-white to-transparent rounded-b-xl"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 互動使用提示列 -->
+      <div class="text-center text-xs text-stone-500 flex items-center justify-center gap-2 pt-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+        <span>點擊任一項目即可啟動全屏圖解視窗 ‧ 支援鍵盤 <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[10px] font-mono shadow-sm">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[10px] font-mono shadow-sm">→</kbd> 切換與 <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[10px] font-mono shadow-sm">ESC</kbd> 關閉</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. SECTION 07：委託下載與聯絡專線 (Downloads & Inquiries) -->
+  <section id="contact" class="py-20 lg:py-28 hairline-b bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- 下載通欄 -->
+      <div class="bg-mineral-950 text-white p-8 sm:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 shadow-plate">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">
+            OFFICIAL FORM DOWNLOAD
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-serif font-black">委託試驗申請表單下載</h3>
+          <p class="text-xs sm:text-sm text-white/70 max-w-xl">
+            送樣前請先下載並填妥《委託試驗申請單》，隨同樣品一同寄送至實驗室收件處。
+          </p>
+        </div>
+        <a href="application.pdf" target="_blank" download class="px-6 py-3.5 rounded-xl bg-emerald-500 text-mineral-950 hover:bg-emerald-400 font-bold text-xs transition-colors flex items-center gap-2 shrink-0 shadow-lg">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>下載《委託試驗申請單》PDF</span>
+        </a>
+      </div>
+
+      <!-- 聯絡資訊 (雙基地目錄) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- 南崁總部 -->
+        <div class="p-6 bg-paper rounded-xl border border-slate-200 space-y-4">
+          <span class="text-xs font-mono font-bold text-mineral-500">HEADQUARTERS ‧ 總部檢驗中心</span>
+          <h4 class="font-serif font-bold text-lg text-mineral-950">桃園南崁總部檢驗中心</h4>
+          
+          <div class="space-y-2 text-xs text-ink-muted font-mono">
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">收件地址：</span>
+              <span class="text-mineral-950 font-sans">33855 桃園市蘆竹區南工路一段11號</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">收件單位：</span>
+              <span class="text-mineral-950 font-sans">義美食品安全研究室 收</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">服務專線：</span>
+              <span class="text-mineral-950">(03) 322-2111 分機 320 / 321</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">傳真電話：</span>
+              <span class="text-mineral-950">(03) 322-4423</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">聯絡專員：</span>
+              <span class="text-mineral-950 font-sans">林軒宏 先生</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">專案信箱：</span>
+              <a href="mailto:lab@imeifoods.com.tw" class="text-mineral-900 underline font-sans">lab@imeifoods.com.tw</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 斗六分部 -->
+        <div class="p-6 bg-paper rounded-xl border border-slate-200 space-y-4">
+          <span class="text-xs font-mono font-bold text-mineral-500">REGIONAL HUB ‧ 中南部分析中心</span>
+          <h4 class="font-serif font-bold text-lg text-mineral-950">雲林斗六分部分析實驗室</h4>
+          
+          <div class="space-y-2 text-xs text-ink-muted font-mono">
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">收件地址：</span>
+              <span class="text-mineral-950 font-sans">64069 雲林縣斗六市科加六路1號</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">收件單位：</span>
+              <span class="text-mineral-950 font-sans">義美食品安全研究所-斗六分所 收</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">服務專線：</span>
+              <span class="text-mineral-950">(05) 551-7788</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">免付費電話：</span>
+              <span class="text-mineral-950">0800-255-999</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-ink-faint w-20 shrink-0">專屬信箱：</span>
+              <a href="mailto:service@imeifoods.com.tw" class="text-mineral-900 underline font-sans">service@imeifoods.com.tw</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 全域一體化圖文彈跳視窗 (Modal Drawer - 支援左右無縫循環切換與鍵盤快捷鍵) -->
+  <div id="knowledge-modal-overlay"
+      class="fixed inset-0 bg-mineral-950/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-6 transition-opacity duration-200 hidden opacity-0">
+      <div id="knowledge-modal-container"
+          class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-stone-200 transform transition-all duration-200 scale-95 opacity-0 overflow-hidden">
+          
+          <!-- 彈跳視窗頂部導覽列 (篇數計數器 ✕ 左右切換鍵 ✕ 關閉鍵) -->
+          <div class="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between gap-3 bg-stone-50 select-none">
+              <div class="flex items-center gap-2.5">
+                  <span id="knowledge-modal-category"
+                      class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200">
+                      官方公告
+                  </span>
+                  <span id="knowledge-modal-counter" class="text-xs font-mono font-bold text-stone-500">
+                      01 / 26
+                  </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                  <!-- 上一則按鈕 -->
+                  <button id="knowledge-modal-prev" type="button" title="上一則 (鍵盤 ←)"
+                      class="p-2 rounded-lg bg-white border border-stone-200 hover:border-mineral-500 hover:text-mineral-900 hover:bg-stone-100 text-stone-700 transition-all flex items-center justify-center text-xs font-bold gap-1 shadow-sm">
+                      <span>‹</span>
+                      <span class="text-xs hidden sm:inline">上一則</span>
+                  </button>
+                  <!-- 下一則按鈕 -->
+                  <button id="knowledge-modal-next" type="button" title="下一則 (鍵盤 →)"
+                      class="p-2 rounded-lg bg-white border border-stone-200 hover:border-mineral-500 hover:text-mineral-900 hover:bg-stone-100 text-stone-700 transition-all flex items-center justify-center text-xs font-bold gap-1 shadow-sm">
+                      <span class="text-xs hidden sm:inline">下一則</span>
+                      <span>›</span>
+                  </button>
+                  <!-- 關閉按鈕 -->
+                  <button id="knowledge-modal-close" type="button" title="關閉 (鍵盤 ESC)"
+                      class="ml-1 p-2 rounded-lg bg-stone-200/70 hover:bg-rose-100 hover:text-rose-700 text-stone-600 transition-all text-xs font-bold w-8 h-8 flex items-center justify-center">
+                      ✕
+                  </button>
+              </div>
+          </div>
+
+          <!-- 彈跳視窗內部滾動主內容區 -->
+          <div class="p-5 sm:p-8 overflow-y-auto space-y-5 custom-thin-scrollbar">
+              <!-- 日期與標題 -->
+              <div class="space-y-2">
+                  <div id="knowledge-modal-date" class="text-xs font-mono text-stone-400">
+                      發布日期：2020/04/24
+                  </div>
+                  <h3 id="knowledge-modal-title" class="text-xl sm:text-2xl font-black text-mineral-950 font-serif leading-snug">
+                      標題載入中…
+                  </h3>
+                  <div id="knowledge-modal-instrument"
+                      class="text-xs font-mono text-emerald-900 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200 hidden">
+                      <!-- 儀器標籤由 JS 動態注入 -->
+                  </div>
+              </div>
+
+              <!-- 封面大圖預留區 -->
+              <div id="knowledge-modal-cover-wrap" class="relative rounded-xl overflow-hidden border border-stone-200 shadow-sm hidden">
+                  <img id="knowledge-modal-cover-img" src="" alt="封面圖"
+                      class="w-full h-auto aspect-video object-cover bg-stone-100 transition-opacity duration-300">
+              </div>
+
+              <!-- 核心檢驗要點 (Key Points) -->
+              <div id="knowledge-modal-keypoints" class="hidden">
+                  <!-- 由 JS 動態注入 -->
+              </div>
+
+              <!-- 詳細段落內文 -->
+              <div id="knowledge-modal-body" class="space-y-3.5 text-stone-700 leading-relaxed border-t border-stone-100 pt-4 text-sm">
+                  <!-- 內文由 JS 動態注入 -->
+              </div>
+          </div>
+
+          <!-- 彈跳視窗底部備註列 -->
+          <div class="p-3.5 sm:p-4 bg-stone-50 border-t border-stone-200 text-xs text-stone-500 flex flex-wrap items-center justify-between gap-2 px-6">
+              <div id="knowledge-modal-footer-info" class="font-medium text-stone-600">
+                  🏛️ 義美食品安全研究室 ‧ 認證實驗室 (TAF 2065 / TFDA 035 號) 權威發布
+              </div>
+              <div class="text-[11px] text-stone-400 font-mono">
+                  按 ESC 關閉 ‧ 左右鍵翻頁
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <!-- 11. 頁尾公信機構連結與法規版權 (Footer) -->
+  <footer class="bg-mineral-950 text-white/80 py-12 px-4 sm:px-8 border-t border-mineral-800 text-xs">
+    <div class="max-w-7xl mx-auto space-y-8">
+      
+      <!-- 相關連結：國內政府機構 ✕ 國外相關網站 ✕ 認可公信體系 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10 font-mono text-[11px]">
+        <div>
+          <span class="text-white font-bold block mb-2.5 text-xs font-serif">相關連結 ‧ 國內政府機構</span>
+          <ul class="space-y-1 text-white/60 font-sans leading-relaxed">
+            <li>• 衛生福利部食品藥物管理署</li>
+            <li>• 行政院環境保護署</li>
+            <li>• 行政院環境保護署環境檢驗所</li>
+            <li>• TQF台灣優良食品發展協會</li>
+            <li>• 國家標準(CNS)檢索系統</li>
+            <li>• 食品藥物消費者知識服務網</li>
+            <li>• 財團法人消費者文教基金會</li>
+          </ul>
+        </div>
+        <div>
+          <span class="text-white font-bold block mb-2.5 text-xs font-serif">相關連結 ‧ 國外相關網站</span>
+          <ul class="space-y-1 text-white/60 font-sans leading-relaxed">
+            <li>• Europa Food Safety - From Farm to Fork</li>
+            <li>• FoodRisk.org</li>
+            <li>• Australian Food Safety Centre of Excellence</li>
+            <li>• Food standards Australia New Zealand</li>
+            <li>• Canadian food inspection agency</li>
+            <li>• Food Safe net</li>
+            <li>• Food hygiene, safety and standards</li>
+            <li>• NewZealand food safety authority</li>
+          </ul>
+        </div>
+        <div>
+          <span class="text-white font-bold block mb-2.5 text-xs font-serif">認可公信體系 ‧ 國際能力試驗</span>
+          <ul class="space-y-1 text-white/60 font-sans leading-relaxed">
+            <li>• TAF 全國認證基金會 (認可編號: 2065)</li>
+            <li>• 衛福部公告法定委託檢驗機構 (認可編號: 035)</li>
+            <li>• ILAC-MRA 國際實驗室認證聯盟相互承認協議</li>
+            <li>• ISO/IEC 17025 國際標準規範遵循</li>
+            <li>• FAPAS 英國分析能力試驗體系 (滿意標準)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/50 font-mono">
+        <div>
+          © 2026 義美食品股份有限公司 ‧ 食品安全研究室 (IMEI Food Safety Research Laboratory). All Rights Reserved.
+        </div>
+        <div class="flex items-center gap-3">
+          <span>TAF 2065</span>
+          <span>•</span>
+          <span>TFDA 035</span>
+          <span>•</span>
+          <span>ISO/IEC 17025</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- 法定常態檢測目錄互動腳本 -->
+  <script src="assets/js/services-directory.js"></script>
+
+  <!-- 官方公告與食安常識彈窗查看器 -->
+  <script src="assets/js/news-modal-viewer.js"></script>
+
+</body>
+</html>

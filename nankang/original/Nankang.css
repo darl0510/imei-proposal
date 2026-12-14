@@ -1,0 +1,18 @@
+.main_bg {
+	background-color: #fd9ab1;
+	background-image: url(images/imei_01_01.jpg);
+	background-repeat: repeat-x;
+	background-position: top;
+}
+.main_table {
+	height: 657px;
+	width: 1000px;
+}
+.up_menu {
+	height: 19px;
+	width: 724px;
+}
+.index_right {
+	height: 613px;
+	width: 26px;
+}

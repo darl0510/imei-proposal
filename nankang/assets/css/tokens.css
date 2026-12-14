@@ -1,0 +1,52 @@
+/* Hallmark v2.0 + Taste-Skill Place + Impeccable Restrained | Target: /nankang/ | Floor: 16/16 */
+:root {
+  /* Palette: Warm Rice Paper + Charcoal Ink + I-Mei Heritage Red + Eco Forest Green */
+  --color-paper: #FAF7F2;
+  --color-surface: #F1EBE1;
+  --color-surface-strong: #E6DDD0;
+  --color-ink: #1F1B18;
+  --color-ink-muted: #575049;
+  --color-rule: #DDD5C9;
+  --color-accent: #B31B1B;
+  --color-accent-hover: #8E1414;
+  --color-accent-ink: #FAF7F2;
+  --color-eco: #2D5A3F;
+  --color-eco-soft: #E5EFE8;
+  --color-notice-bg: #F6E9E5;
+  --color-notice-border: #D9A79D;
+  --color-brand-bg: #8E1818;
+  --color-brand-ink: #FAF7F2;
+  --color-focus: #B31B1B;
+
+  /* Typography */
+  --font-display: "Noto Serif TC", "Songti TC", Georgia, serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 2.2vw, 2rem);
+  --text-2xl: clamp(1.85rem, 3.2vw, 2.75rem);
+  --text-hero: clamp(2rem, 3.6vw, 3rem);
+  --text-moment: clamp(2.15rem, 5.2vw, 4.25rem);
+
+  /* Layout & Spacing */
+  --wrap-max: 1200px;
+  --gut: clamp(1.25rem, 4vw, 3rem);
+  --gap: 24px;
+  --nav-h: 72px;
+  --pad-sec: clamp(3.5rem, 6vw, 5.5rem);
+  --pad-card: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* Surfaces & Motion */
+  --radius-photo: 0px;
+  --radius-card: 4px;
+  --radius-btn: 4px;
+  --radius-pill: 999px;
+  --rule-hair: 1px solid var(--color-rule);
+  --dur-fast: 180ms;
+  --dur-med: 260ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
